@@ -2,75 +2,34 @@ import { motion } from "framer-motion";
 import ParticlesBackground from "./ParticlesBg";
 import skillsImage from "../assets/Images/skills-bg.png";
 
-const skills = [
-  "React Native",
-  "JavaScript",
-  "TypeScript",
-  "Redux Toolkit",
-  "RESTful APIs",
-  "Tailwind CSS",
-  "Node.js (Learning)",
-  "AWS Basics",
-  "DevOps Basics",
-  "Git & GitHub",
-  "Debugging & Optimization",
-  "Testing (Jest, Detox)",
-  "Third-Party SDK Integration",
-  "App Deployment",
+const skillGroups = [
+  { title: "Mobile development", skills: ["React Native", "JavaScript (ES6+)", "TypeScript", "Expo", "iOS & Android", "React Navigation"] },
+  { title: "Architecture & state", skills: ["Redux Toolkit", "Redux-Saga", "Component-driven architecture", "Fabric", "TurboModules"] },
+  { title: "Forms & integrations", skills: ["React Hook Form", "Zod", "REST APIs", "Firebase", "Deep Linking", "Quickplay SDK", "Secure WebView", "CodePush"] },
+  { title: "Quality & delivery", skills: ["Offline caching", "Performance optimization", "Error handling & logging", "Git", "CI/CD", "App Store & Play Store releases", "Agile / Scrum"] }
 ];
 
-const cardVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: (i) => ({
-    opacity: 1,
-    y: 0,
-    transition: {
-      delay: i * 0.1,
-      duration: 0.5,
-      ease: "easeOut",
-    },
-  }),
-};
-
-const Skills = () => {
-  return (
-    <section
-      id="skills"
-      className="relative min-h-screen text-white py-20 px-6 overflow-hidden bg-cover bg-center"
-      style={{ backgroundImage: `url(${skillsImage})` }}
-    >
-      {/* 🌟 Animated particle background */}
-      <ParticlesBackground />
-
-      {/* 🌈 Glowing glass container */}
-      <div className="relative z-10 max-w-6xl mx-auto text-center bg-black/30 backdrop-blur-md rounded-3xl p-10 border border-green-400/30 shadow-lg animate-pulse hover:animate-none transition-all duration-500">
-        <motion.h2
-          initial={{ opacity: 0, y: -20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-4xl font-bold text-green-400 mb-12 drop-shadow-md tracking-wide"
-        >
-          🚀 My Tech Arsenal
-        </motion.h2>
-
-        {/* 💎 Skill cards */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-          {skills.map((skill, index) => (
-            <motion.div
-              key={skill}
-              custom={index}
-              initial="hidden"
-              whileInView="visible"
-              variants={cardVariants}
-              className="bg-white/10 border border-white/10 text-white px-4 py-6 rounded-xl backdrop-blur-md shadow-md hover:shadow-green-400 hover:bg-green-500/20 hover:text-green-200 transition-all duration-300 text-lg font-semibold tracking-wide"
-            >
-              {skill}
-            </motion.div>
-          ))}
-        </div>
+const Skills = () => (
+  <section id="skills" className="relative overflow-hidden bg-cover bg-center px-6 py-24 text-white" style={{ backgroundImage: `linear-gradient(rgba(2,6,23,.94), rgba(2,6,23,.97)), url(${skillsImage})` }}>
+    <ParticlesBackground />
+    <div className="relative z-10 mx-auto max-w-6xl">
+      <div className="mb-14 max-w-3xl">
+        <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-emerald-300">Technical toolkit</p>
+        <h2 className="text-4xl font-black sm:text-5xl">Tools I use to <span className="text-emerald-400">build and ship.</span></h2>
+        <p className="mt-5 leading-8 text-slate-400">A practical mix of mobile engineering, application architecture, integrations and production delivery.</p>
       </div>
-    </section>
-  );
-};
+      <div className="grid gap-5 md:grid-cols-2">
+        {skillGroups.map((group, index) => (
+          <motion.div key={group.title} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * .1 }} className="rounded-3xl border border-white/10 bg-white/[0.05] p-7 backdrop-blur-xl">
+            <h3 className="mb-5 text-xl font-bold text-white">{group.title}</h3>
+            <div className="flex flex-wrap gap-2.5">
+              {group.skills.map(skill => <span key={skill} className="rounded-full border border-emerald-300/20 bg-emerald-300/[0.07] px-3.5 py-2 text-sm text-emerald-100 transition hover:border-emerald-300/60 hover:bg-emerald-300/15">{skill}</span>)}
+            </div>
+          </motion.div>
+        ))}
+      </div>
+    </div>
+  </section>
+);
 
 export default Skills;
