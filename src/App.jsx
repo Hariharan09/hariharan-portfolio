@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { FaPlay, FaGithub, FaLinkedin, FaArrowRight, FaChevronLeft, FaChevronRight, FaCode, FaMobileAlt, FaLayerGroup, FaEnvelope } from "react-icons/fa";
-import portrait from "./assets/Images/hariharan-profile.jpg";
+const portrait = "/hariharan-profile.jpg";
 
 const roles = [
  {company:"Xevyte",role:"Senior Software Engineer · React Native",date:"APR 2025 — APR 2026",items:["PCI-compliant international money-transfer journeys with React Hook Form, Zod and CMS-driven validation; around 40% fewer form bugs.","AES-encrypted WebView payment redirection and reusable components across 12+ feature screens, reducing duplication by around 35%.","Offline caching that improved perceived performance by around 50% in low-network regions."]},
