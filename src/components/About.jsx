@@ -1,76 +1,43 @@
 import { motion } from "framer-motion";
 import ParticlesBackground from "./ParticlesBg";
 import aboutBg from "../assets/Images/about-bg.jpeg";
-import Lottie from "lottie-react";
-import devAnimation from "../assets/dev-lottie.json";
 
-const fadeIn = (delay = 0) => ({
-  initial: { opacity: 0, y: 30 },
-  whileInView: { opacity: 1, y: 0 },
-  transition: { delay, duration: 0.7, ease: "easeOut" }
-});
+const highlights = [
+  ["Fintech", "Secure international payment and money-transfer journeys"],
+  ["OTT streaming", "Live TV, video-on-demand and offline playback experiences"],
+  ["Enterprise SaaS", "HRMS and ticket-management workflows for business teams"]
+];
 
 const About = () => {
   return (
-    <section
-      id="about"
-      className="relative min-h-screen bg-cover bg-center py-24 px-6 text-white overflow-hidden"
-      style={{
-        backgroundImage: `linear-gradient(to right, rgba(15,23,42,0.95), rgba(15,23,42,0.85)), url(${aboutBg})`,
-      }}
-    >
+    <section id="about" className="relative overflow-hidden bg-slate-900 px-6 py-24 text-white" style={{ backgroundImage: `linear-gradient(110deg, rgba(2,6,23,.97), rgba(15,23,42,.94)), url(${aboutBg})` }}>
       <ParticlesBackground />
-
-      <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-12 max-w-7xl mx-auto items-center">
-        
-        {/* 🚀 Dev Lottie (not circle, wide view) */}
-        <motion.div
-          initial={{ opacity: 0, x: -50 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1 }}
-          className="w-full"
-        >
-          <Lottie
-            animationData={devAnimation}
-            loop
-            className="w-full max-w-lg md:max-w-xl drop-shadow-lg"
-            style={{ filter: "brightness(1.1)", transform: "rotate(-2deg)" }}
-          />
-        </motion.div>
-
-        {/* 🧊 Glassmorphic Text Area */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8 }}
-          className="backdrop-blur-md bg-white/10 border border-white/20 rounded-3xl p-10 text-left shadow-2xl"
-        >
-          <motion.h2 className="text-4xl font-bold text-green-400 mb-6" {...fadeIn(0)}>
-            👋 About Me
-          </motion.h2>
-
-          <motion.p className="text-lg text-gray-300" {...fadeIn(0.2)}>
-            I’m <span className="text-green-400 font-semibold">Hariharan A</span>, a passionate
-            <span className="text-yellow-400 font-semibold"> Senior Software Engineer</span> with
-            <span className="text-pink-400 font-semibold"> 3.6+ years</span> building smooth mobile apps.
-          </motion.p>
-
-          <motion.p className="mt-4 text-lg text-gray-300" {...fadeIn(0.4)}>
-            🌍 From a small village in India, I now dream and build at a global scale.
-          </motion.p>
-
-          <motion.p className="mt-4 text-lg text-gray-300" {...fadeIn(0.6)}>
-            ⚙️ I build architecture, squash bugs, test, deploy, and optimize with finesse.
-          </motion.p>
-
-          <motion.p className="mt-4 text-lg text-gray-300" {...fadeIn(0.8)}>
-            💡 Always upgrading — I’m diving deep into backend, cloud, and AI to become a full-stack beast.
-          </motion.p>
-
-          <motion.p className="mt-6 text-xl font-bold text-green-300" {...fadeIn(1.0)}>
-            ✨ I’m not just building code. I’m building experiences.
-          </motion.p>
-        </motion.div>
+      <div className="relative z-10 mx-auto max-w-6xl">
+        <div className="mb-14 max-w-3xl">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-emerald-300">A little about me</p>
+          <h2 className="text-4xl font-black tracking-tight sm:text-5xl">Engineering thoughtful <span className="text-emerald-400">mobile experiences.</span></h2>
+        </div>
+        <div className="grid items-start gap-10 md:grid-cols-[1.1fr_0.9fr]">
+          <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: .65 }} className="rounded-3xl border border-white/10 bg-white/[0.05] p-8 backdrop-blur-xl sm:p-10">
+            <p className="text-lg leading-8 text-slate-300">
+              I’m <span className="font-semibold text-white">Hariharan A</span>, a Senior React Native Developer with <span className="font-semibold text-emerald-300">5+ years of experience</span> building cross-platform iOS and Android applications across fintech, OTT streaming and enterprise SaaS.
+            </p>
+            <p className="mt-5 leading-8 text-slate-300">
+              I enjoy turning complex product requirements into reliable mobile experiences — from secure payment flows and API integrations to playback optimization, offline support and reusable component systems.
+            </p>
+            <p className="mt-5 leading-8 text-slate-300">
+              I work across the feature lifecycle: understanding requirements, building accessible interfaces, integrating services, debugging production issues, collaborating with teams and supporting app releases.
+            </p>
+          </motion.div>
+          <div className="grid gap-4">
+            {highlights.map(([title, description], index) => (
+              <motion.div key={title} initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: index * .12 }} className="rounded-2xl border border-white/10 bg-slate-950/60 p-6">
+                <p className="text-lg font-bold text-emerald-300">{title}</p>
+                <p className="mt-2 leading-7 text-slate-400">{description}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
