@@ -25,3 +25,24 @@
 .gate{background:radial-gradient(ellipse at 50% 40%,#1a2949,#080b14 62%)}
 .gate-glow{background:#4c65a530}
 @media(max-width:760px){.hero-person{right:-3%;width:82%;height:50%;opacity:.88}.hero-person img{object-position:center bottom}}
+
+/* Exact reference-video composition pass */
+:root{background:#08070d;color:#f7f4fa}.stream-app,.cinema{background:#08070d}
+.stream-nav,.topbar{background:linear-gradient(#08070df0,transparent)}
+.opening{background:radial-gradient(ellipse at 72% 47%,#481239 0,#21102c 32%,#08070d 70%);min-height:690px;height:100vh;max-height:900px}
+.opening:after{background:linear-gradient(90deg,#08070d 0%,#08070ddf 32%,transparent 76%),linear-gradient(0deg,#08070d,transparent 30%)}
+.opening-portrait,.hero-person{right:7%;bottom:0;width:49%;height:90%;z-index:1;opacity:1}
+.opening-portrait img,.hero-person img{height:100%;width:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 0 38px #ec2e7a55);mask-image:linear-gradient(black 87%,transparent)}
+.profiles{display:block;text-align:center;padding:48px 20px 53px;background:linear-gradient(180deg,#0a0810,#100a18)}
+.profile-list{display:flex;justify-content:center;gap:35px}.profile-tile{width:88px;height:88px;background:linear-gradient(135deg,#f72c69,#7624a7)}
+.explore{padding:42px 6% 50px;background:#09080f}.title-row{display:flex;gap:15px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory}
+.title-card{flex:1 0 23%;min-width:220px;border-radius:13px;overflow:hidden;background:#15121d;scroll-snap-align:start}
+.title-art{height:130px}.momo .title-art{background:radial-gradient(circle at 80% 10%,#ffd64b,#9c4c0c 50%,#27120c)}.quick .title-art{background:radial-gradient(circle at 80% 10%,#be66ff,#33217c 55%,#10122a)}.enterprise .title-art{background:radial-gradient(circle at 80% 10%,#4dbfff,#174d8c 55%,#10172b)}.personal .title-art{background:radial-gradient(circle at 80% 10%,#e46dff,#592477 55%,#16102b)}
+.story-journey{padding:8px 6% 55px;display:grid;grid-template-columns:1fr 1fr;gap:14px;background:#09080f}
+.story-panel,.journey-panel{min-height:230px;border:1px solid #ffffff15;border-radius:17px;background:linear-gradient(120deg,#17101e,#0c0b13);position:relative;overflow:hidden}
+.story-content{width:65%;padding:25px}.story-silhouette{position:absolute;right:5%;bottom:0;width:33%;height:78%;background:linear-gradient(150deg,#34204b,#e24784);clip-path:polygon(50% 0,72% 18%,83% 100%,12% 100%,26% 20%)}
+.journey-panel{display:flex;padding:23px;gap:15px}.tech-grid{width:116px;align-self:center;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.skills{padding:38px 6% 55px;display:grid;grid-template-columns:210px 1fr;gap:30px;background:linear-gradient(110deg,#100b18,#09080f)}
+.finale{min-height:250px;text-align:center;padding:60px 20px 35px;background:radial-gradient(ellipse at 50% 100%,#45144b,#100b19 55%,#08070d)}
+.finale h2{font:800 clamp(38px,6vw,70px) 'Barlow Condensed';letter-spacing:8px}.finale h2 span{color:#f32b65}
+@media(max-width:760px){.opening{min-height:790px;height:auto;padding:115px 7% 85px}.opening-copy{width:100%}.opening-portrait{right:-9%;width:90%;height:52%;opacity:.83}.story-journey{grid-template-columns:1fr;padding:0 5% 40px}.skills{grid-template-columns:1fr;gap:15px}.title-card{min-width:235px}}
