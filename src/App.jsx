@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { FaGithub, FaLinkedin, FaEnvelope, FaChevronRight, FaPlay, FaArrowDown } from "react-icons/fa";
-const portrait="/hariharan-profile.webp";
+const portrait="/hariharan-profile.jpg";
 const projects=[
 {name:"MTN MoMo",sub:"Mobile Money",kind:"FINTECH",tone:"momo",copy:"Secure international money-transfer experiences, payment journeys and reusable React Native flows."},
 {name:"Quickplay",sub:"Live TV · VOD",kind:"OTT STREAMING",tone:"quick",copy:"Live television, video on demand and offline downloads for 100K+ users."},
