@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import hariImg from "./assets/Images/hari-bg.png";
 import { FaGithub, FaLinkedin, FaEnvelope, FaChevronRight, FaPlay, FaArrowDown, FaDownload, FaExternalLinkAlt } from "react-icons/fa";
 
-const portrait = "/hariharan-profile.webp";
+const portrait = hariImg;
 const profiles = [
   { title: "Hariharan", tag: "THE FULL STORY", initials: "HA", tone: "profile-main", description: "The full story, in order." },
   { title: "Recruiter", tag: "RESUME & ACHIEVEMENTS", initials: "R", tone: "profile-recruiter", description: "Resume, impact and experience." },
