@@ -1,20 +1,22 @@
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { MotionConfig, motion } from "framer-motion";
 import hariImg from "./assets/Images/hari-bg.png";
-import { FaGithub, FaLinkedin, FaEnvelope, FaChevronRight, FaPlay, FaArrowDown, FaDownload, FaExternalLinkAlt } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaEnvelope, FaChevronRight, FaPlay } from "react-icons/fa";
 
 const portrait = hariImg;
 const profiles = [
-  { title: "Hariharan", tag: "THE FULL STORY", initials: "HA", tone: "profile-main", description: "The full story, in order." },
-  { title: "Recruiter", tag: "RESUME & ACHIEVEMENTS", initials: "R", tone: "profile-recruiter", description: "Resume, impact and experience." },
-  { title: "Developer", tag: "PROJECTS & CODE", initials: "</>", tone: "profile-dev", description: "Projects, stack and engineering." },
+  { title: "Hariharan", initials: "HA", tone: "profile-main", description: "The full series, in order", order: ["story", "achievements", "skills", "projects", "about", "journey"] },
+  { title: "Recruiter", initials: "R", tone: "profile-recruiter", description: "Resume and achievements first", order: ["story", "achievements", "journey", "skills", "projects", "about"] },
+  { title: "Developer", initials: "</>", tone: "profile-dev", description: "Projects and stack first", order: ["projects", "skills", "story", "achievements", "journey", "about"] },
+  { title: "Creative", initials: "✦", tone: "profile-creative", description: "Journey and story first", order: ["journey", "about", "projects", "achievements", "skills", "story"] },
 ];
 const shelves = [
-  { id: "story", eyebrow: "EPISODE 01", title: "THE FULL STORY", subtitle: "Where it all began", tone: "shelf-purple", icon: "✦" },
-  { id: "achievements", eyebrow: "EPISODE 02", title: "MY ACHIEVEMENTS", subtitle: "Impact in every release", tone: "shelf-red", icon: "↗" },
-  { id: "skills", eyebrow: "EPISODE 03", title: "MY SKILLS", subtitle: "The tools behind the work", tone: "shelf-blue", icon: "⌘" },
-  { id: "projects", eyebrow: "EPISODE 04", title: "MY PROJECTS", subtitle: "Things I've helped build", tone: "shelf-crimson", icon: "▣" },
-  { id: "journey", eyebrow: "EPISODE 05", title: "MY JOURNEY", subtitle: "The chapters so far", tone: "shelf-gold", icon: "◷" },
+  { id: "story", title: "THE FULL STORY", subtitle: "Resume on one screen", tone: "shelf-purple" },
+  { id: "achievements", title: "TOP MOMENTS", subtitle: "Impact in numbers", tone: "shelf-red" },
+  { id: "skills", title: "MY SKILLS", subtitle: "The tools behind the work", tone: "shelf-blue" },
+  { id: "projects", title: "MY PROJECTS", subtitle: "Things I've helped build", tone: "shelf-crimson" },
+  { id: "about", title: "ABOUT ME", subtitle: "Behind the code", tone: "shelf-green" },
+  { id: "journey", title: "MY JOURNEY", subtitle: "Season by season", tone: "shelf-gold" },
 ];
 const achievements = [
   { metric: "100K+", label: "USERS REACHED", detail: "OTT streaming experience" },
@@ -42,64 +44,119 @@ const jobs = [
   { year: "FEB 2021 — FEB 2024", company: "Leora Infotech", role: "React Native Developer", detail: "Integrated 20+ REST APIs and contributed to HRMS and ticketing apps for 5+ clients and 10K+ users, maintaining 99%+ crash-free rates." },
 ];
 
-function App() {
-  const [profile, setProfile] = useState(0);
-  const [activeJob, setActiveJob] = useState(0);
-  const [activeProject, setActiveProject] = useState(-1);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const scrollShelf = (direction) => document.getElementById("episode-shelf")?.scrollBy({ left: direction * 330, behavior: "smooth" });
+const art = {
+  "project-momo": <><circle cx="70" cy="70" r="38"/><circle cx="150" cy="120" r="38"/><path d="M108 62h58l-14-14M112 128H54l14 14"/></>,
+  "project-quickplay": <><rect x="30" y="35" width="160" height="105" rx="12"/><path d="M95 65l38 23-38 23zM75 165h70"/></>,
+  "project-enterprise": <><rect x="40" y="55" width="140" height="100" rx="10"/><path d="M80 55V35h60v20M40 95h140M95 95v18h30V95"/></>,
+  "project-personal": <><rect x="45" y="25" width="70" height="140" rx="12"/><rect x="105" y="55" width="70" height="125" rx="12"/><path d="M68 40h24M128 70h24"/></>,
+};
+const seasonNames = ["The beginning", "Going deeper", "Independent", "Fintech"];
+const seasons = [...jobs].reverse();
 
-  return <div className="series-site">
+const Kicker = ({ children }) => <div className="content-kicker"><i/> {children}</div>;
+
+function Intro({ onDone }) {
+  const [step, setStep] = useState("title");
+  useEffect(() => {
+    const esc = (e) => e.key === "Escape" && onDone(0);
+    window.addEventListener("keydown", esc);
+    document.body.style.overflow = "hidden";
+    return () => { window.removeEventListener("keydown", esc); document.body.style.overflow = ""; };
+  }, [onDone]);
+  return <div className="intro" role="dialog" aria-modal="true" aria-label="Introduction">
+    {step === "title" ? <motion.div key="title" className="intro-title" initial={{ opacity: 0, scale: 1.25, filter: "blur(14px)" }} animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }} transition={{ duration: 1.3, ease: "easeOut" }}>
+      <h2>HARIHARAN</h2><p>THE SERIES</p><img src={portrait} alt=""/>
+      <button autoFocus className="btn-primary" onClick={() => setStep("who")}><FaPlay/> Play</button>
+    </motion.div> : <motion.div key="who" className="intro-who" initial={{ opacity: 0, scale: .94 }} animate={{ opacity: 1, scale: 1 }}>
+      <h2>Who's watching?</h2>
+      <div className="profile-options">{profiles.map((p, i) => <button autoFocus={i === 0} key={p.title} className="profile-option" onClick={() => onDone(i)}><span className={"profile-avatar " + p.tone}>{i === 0 ? <img src={portrait} alt=""/> : <b>{p.initials}</b>}</span><strong>{p.title}</strong><small>{p.description}</small></button>)}</div>
+      <p>Every profile watches the same story. It only changes what plays first.</p>
+    </motion.div>}
+    <button className="intro-skip" onClick={() => onDone(0)}>Skip intro</button>
+  </div>;
+}
+
+const seenIntro = () => { try { return sessionStorage.getItem("seen-intro"); } catch { return null; } };
+
+function App() {
+  const [intro, setIntro] = useState(() => !seenIntro() && !window.location.hash);
+  const [profile, setProfile] = useState(0);
+  const [group, setGroup] = useState(0);
+  const [season, setSeason] = useState(seasons.length - 1);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const finish = useState(() => (index) => { setProfile(index); setIntro(false); try { sessionStorage.setItem("seen-intro", "1"); } catch {} })[0];
+  const replay = () => { window.scrollTo({ top: 0, behavior: "instant" }); setIntro(true); };
+  const scrollShelf = (d) => document.getElementById("episode-shelf")?.scrollBy({ left: d * 330, behavior: "smooth" });
+  const job = seasons[season];
+
+  const sections = {
+    story: <section key="story" className="story-section content-section" id="story"><Kicker>THE SCREENPLAY</Kicker><h2 className="display-heading">THE FULL STORY</h2>
+      <article className="resume">
+        <header><div><h3>HARIHARAN A.</h3><p>Senior React Native Developer, Chennai</p></div><a className="btn-primary" href="mailto:hariharana0110@gmail.com"><FaEnvelope/> hariharana0110@gmail.com</a></header>
+        <div className="resume-columns">
+          <div><h4>Experience</h4>{jobs.map(j => <div className="resume-job" key={j.company}><b>{j.role.split(" · ")[0]}</b><span>{j.company}, {j.year}</span><p>{j.detail}</p></div>)}</div>
+          <div><h4>Skills</h4>{skillGroups.map(g => <p className="resume-skill" key={g.name}><b>{g.name}</b>{g.skills.join(", ")}</p>)}<h4>Projects</h4>{projects.map(p => <p className="resume-skill" key={p.name}><b>{p.name}</b>{p.type}</p>)}</div>
+        </div>
+      </article>
+    </section>,
+
+    achievements: <section key="achievements" className="achievement-section content-section" id="achievements"><Kicker>AWARDS SEASON</Kicker><h2 className="display-heading">TOP MOMENTS</h2>
+      <div className="achievement-grid">{achievements.map(a => <article className="achievement-card" key={a.label}><div className="laurel" aria-hidden="true">❦</div><strong>{a.metric}</strong><b>{a.label}</b><span>{a.detail}</span></article>)}</div>
+    </section>,
+
+    skills: <section key="skills" className="skills-section content-section" id="skills"><Kicker>GENRES</Kicker><h2 className="display-heading">MY SKILL UNIVERSE</h2>
+      <div className="skill-universe">
+        <div className="skill-tabs">{skillGroups.map((g, i) => <button key={g.name} aria-pressed={group === i} onClick={() => setGroup(i)}><b>{g.name}</b><small>{g.skills.length} skills</small></button>)}</div>
+        <motion.div className="skill-tiles" key={group} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }}>{skillGroups[group].skills.map(s => <div className="skill-tile" key={s}><i aria-hidden="true">{s.split(/[ -]/).map(w => w[0]).join("").slice(0, 2).toUpperCase()}</i><span>{s}</span></div>)}</motion.div>
+      </div>
+    </section>,
+
+    projects: <section key="projects" className="projects-section content-section" id="projects"><Kicker>THE ORIGINALS</Kicker><h2 className="display-heading">MY PROJECTS</h2>
+      <div className="project-grid">{projects.map((p, i) => <article className={"project-card " + p.accent} key={p.name}><svg viewBox="0 0 220 200" aria-hidden="true">{art[p.accent]}</svg><span className="project-index"><em>H</em> ORIGINAL 0{i + 1}</span><h3>{p.name}</h3><span className="project-type">{p.type}</span><p>{p.description}</p></article>)}</div>
+    </section>,
+
+    about: <section key="about" className="about-section content-section" id="about"><div className="about-portrait"><img src={portrait} alt="Hariharan portrait"/></div><div className="about-copy"><div className="content-kicker"><i/> A LITTLE MORE ABOUT ME</div><h2 className="display-heading">BUILT WITH<br/><span>PURPOSE.</span></h2><p>I care about the details users notice and the engineering decisions they don't: thoughtful interactions, maintainable architecture, dependable integrations and smooth performance.</p><div className="about-tags"><span>FINTECH</span><span>STREAMING</span><span>ENTERPRISE</span><span>REACT NATIVE</span></div><div className="about-socials"><a href="https://github.com/Hariharan09" target="_blank" rel="noreferrer"><FaGithub/> GITHUB</a><a href="https://www.linkedin.com/in/hariharan-a-aa0b60141/" target="_blank" rel="noreferrer"><FaLinkedin/> LINKEDIN</a><a href="mailto:hariharana0110@gmail.com"><FaEnvelope/> EMAIL</a></div></div></section>,
+
+    journey: <section key="journey" className="journey-section content-section" id="journey"><Kicker>{seasons.length} SEASONS</Kicker><h2 className="display-heading">MY JOURNEY</h2>
+      <div className="season-tabs">{seasons.map((j, i) => <button key={j.company} aria-pressed={season === i} onClick={() => setSeason(i)}><small>SEASON 0{i + 1}</small>{seasonNames[i]}</button>)}</div>
+      <div className="season-head"><h3>{job.company}</h3><p>{job.role}, {job.year}</p></div>
+      <motion.div className="episodes" key={season} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>{job.detail.split(". ").map((d, i) => <article className={"episode tone-" + i} key={d}><small>EPISODE 0{i + 1}</small><p>{d.replace(/\.$/, "")}.</p></article>)}</motion.div>
+    </section>,
+  };
+
+  return <MotionConfig reducedMotion="user"><div className="series-site">
+    {intro && <Intro onDone={finish}/>}
     <header className="series-nav">
       <a className="series-logo" href="#home"><span>H</span> SERIES</a>
-      <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">☰</button>
-      <nav className={menuOpen ? "nav-links nav-open" : "nav-links"}>{[["Home","home"],["Resume","story"],["Achievements","achievements"],["Skills","skills"],["Projects","projects"],["About","about"],["Journey","journey"]].map(([label,id]) => <a key={id} href={"#"+id} onClick={() => setMenuOpen(false)}>{label}</a>)}</nav>
-      <a className="nav-contact" href="mailto:hariharana0110@gmail.com">LET'S TALK <span>↗</span></a>
+      <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation" aria-expanded={menuOpen}>☰</button>
+      <nav className={menuOpen ? "nav-links nav-open" : "nav-links"}>{[["Home","home"],["Resume","story"],["Moments","achievements"],["Skills","skills"],["Originals","projects"],["About","about"],["Journey","journey"]].map(([label,id]) => <a key={id} href={"#"+id} onClick={() => setMenuOpen(false)}>{label}</a>)}</nav>
+      <a className="nav-contact" href="mailto:hariharana0110@gmail.com">Let's talk</a>
+      <button className={"nav-profile " + profiles[profile].tone} onClick={replay} aria-label="Switch profile">{profiles[profile].initials}</button>
     </header>
-
     <main>
       <section className="series-hero" id="home">
         <div className="hero-copy">
-          <p className="series-eyebrow"><i/> THE DEVELOPER SERIES</p>
-          <h1>HARIHARAN<span>.</span></h1>
-          <p className="hero-subtitle">SENIOR REACT NATIVE DEVELOPER</p>
-          <div className="hero-meta"><span>5+ YEARS</span><b>•</b><span>FINTECH & OTT</span><b>•</b><span>20+ APIS</span><b>•</b><span>8+ RELEASES</span></div>
-          <p className="hero-description">I build reliable, high-performance mobile experiences — from international payments to streaming products used by 100K+ people.</p>
-          <div className="hero-actions"><a className="btn-primary" href="#projects"><FaPlay/> PLAY INTRO</a><a className="btn-outline" href="#journey"><FaDownload/> VIEW EXPERIENCE</a></div>
-          <p className="hero-caption">REACT NATIVE <span>·</span> JAVASCRIPT <span>·</span> TYPESCRIPT <span>·</span> MOBILE ENGINEERING</p>
+          <p className="series-eyebrow"><em>H</em> SERIES</p>
+          <h1>HARIHARAN</h1>
+          <p className="hero-subtitle">THE SERIES</p>
+          <div className="hero-meta"><span className="badge">5+ years</span><span>Fintech & OTT</span><span>20+ APIs</span><span>8+ releases</span></div>
+          <p className="hero-role">SENIOR REACT NATIVE DEVELOPER</p>
+          <p className="hero-description">I build reliable, high-performance mobile experiences, from international payments to streaming products used by 100K+ people.</p>
+          <div className="hero-actions"><button className="btn-primary" onClick={replay}><FaPlay/> Play intro</button><a className="btn-outline" href="#story">View resume</a></div>
         </div>
-        <div className="hero-portrait-wrap"><div className="hero-red-glow"/><img src={portrait} alt="Portrait of Hariharan" onError={(e) => { e.currentTarget.style.opacity = "0"; }}/><div className="portrait-label">BUILDING WHAT'S NEXT</div></div>
+        <div className="hero-portrait-wrap"><div className="hero-red-glow"/><img src={portrait} alt="Portrait of Hariharan"/></div>
         <div className="hero-bottom-fade"/>
       </section>
 
-      <section className="profile-section">
-        <div className="section-overline">SELECT YOUR EXPERIENCE</div><h2>Who's watching?</h2>
-        <div className="profile-options">{profiles.map((p,i)=><button key={p.title} className={"profile-option "+(profile===i?"profile-selected":"")} onClick={()=>setProfile(i)}><span className={"profile-avatar "+p.tone}>{i===0?<img src={portrait} alt=""/>:<b>{p.initials}</b>}</span><strong>{p.title}</strong><small>{p.description}</small>{profile===i&&<em>SELECTED</em>}</button>)}</div>
-        <p className="profile-footnote">{profile===0?"EVERY PROFILE WATCHES THE SAME TRUE STORY — THE VIEW JUST CHANGES.":profile===1?"A CLEAR VIEW OF EXPERIENCE, ACHIEVEMENTS AND DELIVERY.":"A CLOSER LOOK AT PROJECTS, TOOLS AND ENGINEERING DECISIONS."}</p>
-      </section>
-
       <section className="continue-section">
-        <div className="continue-heading"><div><span className="section-overline">PICK UP WHERE YOU LEFT OFF</span><h2>Continue Exploring</h2></div><div className="shelf-controls"><button onClick={()=>scrollShelf(-1)} aria-label="Scroll left">‹</button><button onClick={()=>scrollShelf(1)} aria-label="Scroll right">›</button></div></div>
-        <div className="episode-shelf" id="episode-shelf">{shelves.map((s,i)=><a href={"#"+s.id} className={"episode-card "+s.tone} key={s.id}><span className="episode-icon">{s.icon}</span><span className="episode-info"><small>{s.eyebrow}</small><b>{s.title}</b><em>{s.subtitle}</em></span><span className="episode-number">0{i+1}</span><span className="episode-play"><FaPlay/></span></a>)}</div>
+        <div className="continue-heading"><h2>Continue Exploring</h2><div className="shelf-controls"><button onClick={() => scrollShelf(-1)} aria-label="Scroll left">‹</button><button onClick={() => scrollShelf(1)} aria-label="Scroll right">›</button></div></div>
+        <div className="episode-shelf" id="episode-shelf">{profiles[profile].order.map((id, i) => { const s = shelves.find(x => x.id === id); return <a href={"#"+s.id} className={"episode-card "+s.tone} key={s.id}><span className="episode-info"><small>EPISODE 0{i+1}</small><b>{s.title}</b><em>{s.subtitle}</em></span><span className="episode-play"><FaPlay/></span></a>; })}</div>
       </section>
 
-      <section className="story-section content-section" id="story">
-        <div className="content-kicker"><i/> THE SCREENPLAY</div><h2 className="display-heading">THE FULL STORY</h2>
-        <div className="story-grid"><div className="story-poster"><div className="poster-glow"/><span className="poster-mark">HA.</span><div className="poster-title">HARIHARAN A.<small>THE ENGINEER BEHIND THE EXPERIENCE</small></div></div><div className="story-text"><p className="story-lead">A React Native engineer focused on building mobile products that feel effortless, perform reliably and solve real problems.</p><p>My work spans fintech, OTT streaming and enterprise applications. I've built payment journeys, integrated APIs, improved app performance, and helped ship mobile experiences to real users across multiple releases.</p><div className="story-facts"><div><small>FOCUS</small><b>Mobile Engineering</b></div><div><small>DOMAINS</small><b>Fintech · OTT · SaaS</b></div><div><small>EXPERIENCE</small><b>5+ Years</b></div><div><small>APPROACH</small><b>Quality · Scale · UX</b></div></div><a className="inline-link" href="#journey">EXPLORE MY JOURNEY <FaChevronRight/></a></div></div>
-      </section>
+      {profiles[profile].order.map(id => sections[id])}
 
-      <section className="achievement-section content-section" id="achievements"><div className="content-kicker"><i/> THE HIGHLIGHTS</div><h2 className="display-heading">MY ACHIEVEMENTS</h2><p className="section-intro">The impact behind the interfaces — measured in reliability, scale and better experiences.</p><div className="achievement-grid">{achievements.map(a=><article className="achievement-card" key={a.label}><strong>{a.metric}</strong><b>{a.label}</b><span>{a.detail}</span></article>)}</div></section>
-
-      <section className="skills-section content-section" id="skills"><div className="content-kicker"><i/> THE ENGINE ROOM</div><h2 className="display-heading">MY SKILL UNIVERSE</h2><p className="section-intro">A practical toolkit for shipping production-ready mobile applications.</p><div className="skill-universe">{skillGroups.map((g,i)=><article className="skill-group" key={g.name}><div className="skill-group-title"><span>0{i+1}</span><h3>{g.name}</h3></div><div className="skill-chips">{g.skills.map(s=><span key={s}>{s}</span>)}</div></article>)}</div></section>
-
-      <section className="projects-section content-section" id="projects"><div className="content-kicker"><i/> THE ORIGINALS</div><h2 className="display-heading">MY PROJECTS</h2><p className="section-intro">A selection of products and experiences I've contributed to.</p><div className="project-grid">{projects.map((p,i)=><article className={"project-card "+p.accent} key={p.name}><button className="project-card-button" onClick={()=>setActiveProject(activeProject===i?-1:i)}><span className="project-index">ORIGINAL 0{i+1}</span><span className="project-art-title">{p.name}</span><span className="project-type">{p.type}</span><span className="project-expand">{activeProject===i?"−":"+"}</span></button><AnimatePresence>{activeProject===i&&<motion.div className="project-details" initial={{height:0,opacity:0}} animate={{height:"auto",opacity:1}} exit={{height:0,opacity:0}}><p>{p.description}</p></motion.div>}</AnimatePresence></article>)}</div><p className="project-note">App Store and Google Play links will be added after the exact public listings are verified.</p></section>
-
-      <section className="about-section content-section" id="about"><div className="about-portrait"><img src={portrait} alt="Hariharan portrait"/></div><div className="about-copy"><div className="content-kicker"><i/> A LITTLE MORE ABOUT ME</div><h2 className="display-heading">BUILT WITH<br/><span>PURPOSE.</span></h2><p>I care about the details users notice and the engineering decisions they don't: thoughtful interactions, maintainable architecture, dependable integrations and smooth performance.</p><div className="about-tags"><span>FINTECH</span><span>STREAMING</span><span>ENTERPRISE</span><span>REACT NATIVE</span></div><div className="about-socials"><a href="https://github.com/Hariharan09" target="_blank" rel="noreferrer"><FaGithub/> GITHUB</a><a href="https://www.linkedin.com/in/hariharan-a-aa0b60141/" target="_blank" rel="noreferrer"><FaLinkedin/> LINKEDIN</a><a href="mailto:hariharana0110@gmail.com"><FaEnvelope/> EMAIL</a></div></div></section>
-
-      <section className="journey-section content-section" id="journey"><div className="content-kicker"><i/> THE CHAPTERS SO FAR</div><h2 className="display-heading">MY JOURNEY</h2><div className="journey-list">{jobs.map((job,i)=><article className={"journey-item "+(activeJob===i?"journey-active":"")} key={job.company}><button onClick={()=>setActiveJob(activeJob===i?-1:i)}><span className="journey-year">{job.year}</span><span className="journey-role"><b>{job.role}</b><small>{job.company}</small></span><span className="journey-toggle">{activeJob===i?"−":"+"}</span></button><AnimatePresence>{activeJob===i&&<motion.div className="journey-detail" initial={{height:0,opacity:0}} animate={{height:"auto",opacity:1}} exit={{height:0,opacity:0}}><p>{job.detail}</p></motion.div>}</AnimatePresence></article>)}</div></section>
-
-      <section className="to-be-continued"><div className="content-kicker"><i/> THE NEXT EPISODE</div><h2>TO BE CONTINUED<span>...</span></h2><p>HARIHARAN A. <b>·</b> SENIOR REACT NATIVE DEVELOPER</p><div className="continued-actions"><a href="mailto:hariharana0110@gmail.com">LET'S BUILD <FaChevronRight/></a><a href="#home">BACK TO TOP ↑</a></div><div className="footer-socials"><a href="https://github.com/Hariharan09" target="_blank" rel="noreferrer"><FaGithub/></a><a href="https://www.linkedin.com/in/hariharan-a-aa0b60141/" target="_blank" rel="noreferrer"><FaLinkedin/></a><a href="mailto:hariharana0110@gmail.com"><FaEnvelope/></a></div><small className="copyright">© {new Date().getFullYear()} HARIHARAN A. · ALL RIGHTS RESERVED</small></section>
+      <section className="to-be-continued"><div className="content-kicker"><i/> THE NEXT EPISODE</div><h2>TO BE CONTINUED<span>...</span></h2><p>HARIHARAN A. <b>·</b> SENIOR REACT NATIVE DEVELOPER</p><div className="continued-actions"><a href="mailto:hariharana0110@gmail.com">LET'S BUILD <FaChevronRight/></a><a href="#home">BACK TO TOP ↑</a><button onClick={replay}>REPLAY INTRO</button></div><div className="footer-socials"><a href="https://github.com/Hariharan09" target="_blank" rel="noreferrer"><FaGithub/></a><a href="https://www.linkedin.com/in/hariharan-a-aa0b60141/" target="_blank" rel="noreferrer"><FaLinkedin/></a><a href="mailto:hariharana0110@gmail.com"><FaEnvelope/></a></div><small className="copyright">© {new Date().getFullYear()} HARIHARAN A. · ALL RIGHTS RESERVED</small></section>
     </main>
-  </div>;
+  </div></MotionConfig>;
 }
 export default App;
